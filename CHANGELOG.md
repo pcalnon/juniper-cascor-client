@@ -9,6 +9,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`util/run_tests.py` runs any subset of the tests locally, with the commands CI runs.** A thin spec over
+  `juniper_ci_tools.run_tests`, the shared engine juniper-ci-tools 0.10.0 ships: step 5.1 of § 4.3 in juniper-ml's
+  `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_RUN-TESTS-ENGINE-EXTRACTION-PROPOSAL.md` (option A, which the Overtoad
+  ruled on 2026-11-26). It reads `.github/workflows/` on every run, so its lanes cannot drift from CI's, and it
+  installs nothing. The engine needed no change for this repo: its `ci.yml` has juniper-data-client's job shape.
+  - **A lane is a workflow job that runs pytest,** named by its job id: `unit-tests` (`unit`), `integration-tests`,
+    `security` and `slow-or-integration-tests`. A lane runs its job's test steps as CI does: pytest with CI's options,
+    the coverage floor (`coverage report --fail-under=${COVERAGE_FAIL_UNDER}`, expanded from the workflow's `env:`),
+    the per-file gate, the integration steps' `rc=$?` rule (exit 5 passes), and each step's own `env:` block. The
+    Gitleaks scan, Bandit and pip-audit run no test, so they are left out, and `--list` names them.
+  - **`all`, the default, is `unit-tests` and `integration-tests`.** `security` (needs the gitleaks binary) re-runs
+    `tests/test_gitleaks_pr_scan.py` with the variable that turns its skip into a failure, and
+    `slow-or-integration-tests` runs only nightly in CI: each runs when named, or with `optional`.
+  - Coverage data, the `--cov-report` files and the JUnit XML go to the run directory under the primary checkout's
+    `tmp/run-tests/`, never into the checkout. Without the engine the script prints the `pip install` that adds it and
+    exits 3.
+  - **The pins.** The `[test]` extra gains `juniper-ci-tools>=0.10.0,<0.11.0`, the script's `ENGINE_REQUIREMENT`:
+    every job that collects `tests/` installs `.[test]`, and `tests/test_run_tests.py` loads the runner. `ci.yml`'s
+    per-file gate and `dependency-docs` install juniper-ci-tools again after `.[test]`, and move from
+    `>=0.9.0,<0.10.0` to the same range, so neither puts 0.9.1 back (`dependency-docs` would have recorded 0.9.1 in
+    `conf/requirements_ci.txt`). The jobs that install juniper-ci-tools alone (`ci.yml`'s `docs`,
+    `sequence-safety.yml`, `main-verify.yml`) keep `>=0.9.0,<0.10.0`: no lane reads their installs, and 0.10.0
+    changed none of the modules they run.
+  - `tests/test_run_tests.py` (19 tests, collected by `unit-tests`) pins the spec against the real workflows and
+    `docs/REFERENCE.md` through the engine's public API only; the engine's own suite is juniper-ml's
+    `juniper-ci-tools/tests/test_run_tests.py`. `docs/REFERENCE.md` § Running Tests Locally documents the runner, and
+    `AGENTS.md` points at it.
+  - Measured locally with juniper-ci-tools 0.10.0 from PyPI, under Python 3.14.4: `all` passed in 1m03s.
+    `unit-tests` had 739 passed and 8 skipped, with both coverage gates (98.18% total); `integration-tests` had 747
+    deselected, so exit 5 passed. `security` had 25 passed with a gitleaks binary on `PATH`.
 - **CI runs the unit and integration tests on Python 3.15 as well, as informational legs that block nothing.** Phase 1
   of the ecosystem's Python 3.15 migration (the Overtoad's request of 2026-11-14): 3.15 results are reported, and no
   merge, commit or deployment waits on them.
