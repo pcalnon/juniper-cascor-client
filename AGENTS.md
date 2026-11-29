@@ -5,7 +5,7 @@
 **Author**: Paul Calnon
 **License**: MIT License
 **Version**: 0.8.0
-**Last Updated**: 2026-11-23
+**Last Updated**: 2026-11-29
 
 ---
 
@@ -42,6 +42,9 @@ pip install -e ".[dev]"
 
 # Run all tests
 pytest tests/ -v
+
+# CI's tests, as CI runs them: docs/REFERENCE.md § Running Tests Locally
+python3 util/run_tests.py
 
 # Run with coverage
 pytest tests/ --cov=juniper_cascor_client --cov-report=term-missing --cov-fail-under=80
