@@ -986,7 +986,7 @@ complete ──reset──> idle
 
 ## Running Tests Locally
 
-`util/run_tests.py` runs any subset of this repo's tests with the commands CI runs. It reads them from the workflows on every run, so it cannot drift from CI. It installs nothing: install the `[test]` extra (`pip install -e ".[test]"`) into the environment you run it with. The extra carries `juniper-ci-tools>=0.10.0,<0.11.0`, which is both the runner's engine and the per-file gate; without it the script prints the `pip install` that adds it and exits `3`.
+`util/run_tests.py` runs any subset of this repo's tests with the commands CI runs. It reads them from the workflows on every run, so it cannot drift from CI. It installs nothing: install the `[test]` extra (`pip install -e ".[test]"`) into the environment you run it with. The extra carries `juniper-ci-tools>=0.10.0,<0.12.0`, which is both the runner's engine and the per-file gate; without it the script prints the `pip install` that adds it and exits `3`.
 
 ```bash
 python3 util/run_tests.py                       # what a pull request gates on: unit-tests and integration-tests

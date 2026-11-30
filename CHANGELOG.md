@@ -61,6 +61,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The run_tests engine pin admits juniper-ci-tools 0.11.x: `juniper-ci-tools>=0.10.0,<0.12.0`** (was `<0.11.0`), in
+  the `[test]` extra, `util/run_tests.py`'s `ENGINE_REQUIREMENT`, `ci.yml`'s two later installs and
+  `docs/REFERENCE.md`. Pin policy B, which the Overtoad ruled on 2026-11-30 (§ 9.4 of juniper-ml's
+  `notes/JUNIPER_2026-11-29_JUNIPER-ECOSYSTEM_RUN-TESTS-ENGINE-0-11-0-DESIGN.md`): a repo already on the shared engine
+  widens its ceiling before engine 0.11.0's Release, so one environment can hold the 0.11.x engine that juniper-canopy
+  and juniper-deploy will adopt without this repo's runner suite failing its installed-engine range check. The floor
+  stays at 0.10.0; it rises only in the pull request whose spec first uses a 0.11.0 field.
 - **`agents-md-touch-up.yml` pins `actions/checkout` to a commit SHA (Overtoad ruling 2026-11-03).** It checked out with
   the `v7.0.1` tag, the only tag-only `actions/checkout` in `.github/workflows/`. It now uses
   `3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1`, the commit that tag resolves to and the pin every other
