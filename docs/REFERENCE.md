@@ -641,7 +641,7 @@ All tools use the **Juniper ecosystem standard line length of 512**.
 | **flake8** | `.pre-commit-config.yaml` | max-line-length=512, max-complexity=15 (source) / 25 (tests) |
 | **mypy** | `pyproject.toml` | strict=true, python_version=3.11, ignore_missing_imports=false |
 | **bandit** | `.pre-commit-config.yaml` | Strict for source, relaxed for tests (allows assert, hardcoded values) |
-| **markdownlint** | `.markdownlint.yaml` | line-length=512, excludes CHANGELOG.md/notes/docs |
+| **markdownlint** | `.markdownlint.yaml` | line-length=1024, excludes CHANGELOG.md/notes/docs |
 | **shellcheck** | `.pre-commit-config.yaml` | severity=warning |
 | **yamllint** | `.pre-commit-config.yaml` | relaxed config |
 
