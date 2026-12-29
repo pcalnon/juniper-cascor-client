@@ -61,6 +61,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Importing `juniper_cascor_client` adds a `NullHandler` to its top-level logger** (LR-85 of juniper-ml's
+  `notes/JUNIPER_2026-12-24_JUNIPER-ECOSYSTEM_LOGGING-REQUIREMENTS.md`; PR 3.5 of
+  `notes/JUNIPER_2026-12-26_JUNIPER-ECOSYSTEM_LOGGING-IMPLEMENTATION-PLAN.md`). The package still configures no
+  other handler, level or file.
+  - **A host that configures no logging no longer gets this package's WARNING and ERROR records on stderr.**
+    Until now they reached it through `logging`'s last-resort handler. A host that configures logging, with
+    `logging.basicConfig()` or its own handlers, gets every record as before.
+  - `tests/test_logging_null_handler.py` imports the package in a fresh interpreter and asserts the one
+    `NullHandler`, an unconfigured root logger, and no handler, level or `propagate = False` on any module logger.
+
 - **The run_tests engine pin admits juniper-ci-tools 0.11.x: `juniper-ci-tools>=0.10.0,<0.12.0`** (was `<0.11.0`), in
   the `[test]` extra, `util/run_tests.py`'s `ENGINE_REQUIREMENT`, `ci.yml`'s two later installs and
   `docs/REFERENCE.md`. Pin policy B, which the Overtoad ruled on 2026-11-30 (§ 9.4 of juniper-ml's
