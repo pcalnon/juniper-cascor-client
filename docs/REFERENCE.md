@@ -751,7 +751,7 @@ gh api repos/pcalnon/juniper-cascor-client/rulesets/13490605 \
   --jq '.rules[] | select(.type=="required_status_checks") | .parameters.required_status_checks[].context'
 ```
 
-Both JSON reports upload as the `sequence-safety-report` artifact. An Overtoad label hatch (`allow-symbol-loss` / `docs-rewrite`) demotes that screen to WARN-only (`--advisory`: findings still print, exit `0`), which greens the required context for that PR; it does not clear the post-merge net.
+Both JSON reports upload as the `sequence-safety-report` artifact. An Overtoad label hatch (`allow-symbol-loss` / `docs-rewrite`) demotes that screen to WARN-only (`--advisory`: findings still print, exit `0`; from juniper-ci-tools 0.11.1 a lost test still fails), which greens the required context for that PR; it does not clear the post-merge net.
 The `Allow-Symbol-Loss:` / `Allow-Docs-Rewrite:` commit trailers are the primary enumerated waivers and the only ones `main-verify.yml` honours — on a squash merge, carry them into the squash commit message, because that commit is what it screens on `main`.
 
 #### `main-verify.yml` — Post-Merge Verification Net
